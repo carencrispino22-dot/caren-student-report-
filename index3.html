@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>BSIT Grading Report System</title>
+
+<style>
+
+body{
+font-family: Arial;
+margin:0;
+padding:0;
+background-image:url("https://scontent.fceb1-5.fna.fbcdn.net/v/t39.30808-6/468351174_122184150146148150_6222738121185165424_n.jpg?_nc_cat=110&ccb=1-7&_nc_sid=2a1932&_nc_eui2=AeEDKLlKTfugd16DEV-a4B34RinulIg61j9GKe6UiDrWPy3rgFMZkSpmmI5gPb85Ctc8pMOzOmjCrzo9Qo0Y2qQE&_nc_ohc=xb8Zjn0V3v4Q7kNvwGUN7yW&_nc_oc=AdlUltGmWflBRJxybW0ygUBPdl9gG921NzdsotwnYEchb1Nvh1qc9Gazomzca_ioWpI&_nc_zt=23&_nc_ht=scontent.fceb1-5.fna&_nc_gid=zz4CVOblKeXLIjTvrtbs1w&_nc_ss=8&oh=00_AfzPQaTAF93qE4rHsvjRFcj-i2E4KMaMdwjsN_y5-DMKAQ&oe=69B6B070");
+background-size:cover;
+background-repeat:no-repeat;
+background-attachment:fixed;
+
+.container{
+background:darksalmon;
+width:95%;
+margin:auto;
+padding:20px;
+margin-top:20px;
+}
+
+.header{
+text-align:center;
+}
+
+.title{
+font-size:30px;
+font-weight:bold;
+}
+
+.info{
+margin-top:15px;
+}
+
+input{
+padding:5px;
+margin:5px;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+margin-top:20px;
+}
+
+th,td{
+border:1px solid white;
+padding:6px;
+text-align:center;
+}
+
+th{
+background:#2e8b57;
+color:white;
+}
+
+button{
+padding:8px 15px;
+margin:5px;
+font-size:14px;
+}
+
+</style>
+
+<script>
+
+function computeAverage(){
+
+let grades=document.getElementsByClassName("grade");
+let total=0;
+let count=0;
+
+for(let i=0;i<grades.length;i++){
+
+let g=parseFloat(grades[i].value);
+
+if(!isNaN(g)){
+total+=g;
+count++;
+}
+
+}
+
+if(count>0){
+document.getElementById("average").value=(total/count).toFixed(2);
+}
+
+}
+
+function editForm(){
+
+let fields=document.querySelectorAll("input");
+
+for(let i=0;i<fields.length;i++){
+fields[i].removeAttribute("readonly");
+}
+
+}
+
+function saveForm(){
+alert("Grades Saved Successfully!");
+}
+
+</script>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="header">
+<div class="title">BSIT GRADING REPORT SYSTEM</div>
+</div>
+
+<div class="info">
+
+Name:
+<input type="text" placeholder="Enter Name">
+
+<br>
+
+Semester:
+<input type="text" value="1st Semester">
+
+Date:
+<input type="date">
+
+</div>
+
+<table>
+
+<tr>
+<th>Subject</th>
+<th>Final Grade</th>
+</tr>
+
+<tr>
+<td>SA 301 (System Administration)</td>
+<td><input type="number" class="grade" onkeyup="computeAverage()"></td>
+</tr>
+
+<tr>
+<td>IAS 302 (Information Assurance & Security)</td>
+<td><input type="number" class="grade" onkeyup="computeAverage()"></td>
+</tr>
+
+<tr>
+<td>IT Elective 3</td>
+<td><input type="number" class="grade" onkeyup="computeAverage()"></td>
+</tr>
+
+<tr>
+<td>IT Elective 4</td>
+<td><input type="number" class="grade" onkeyup="computeAverage()"></td>
+</tr>
+
+<tr>
+<td>Capstone 301 </td>
+<td><input type="number" class="grade" onkeyup="computeAverage()"></td>
+</tr>
+
+<tr>
+<td>SIA 302 (System Integration & Architecture)</td>
+<td><input type="number" class="grade" onkeyup="computeAverage()"></td>
+</tr>
+
+</table>
+
+<br>
+
+Average:
+<input type="text" id="average" readonly>
+
+<br><br>
+
+<button onclick="editForm()">EDIT</button>
+<button onclick="saveForm()">SAVE</button>
+
+</div>
+
+</body>
+</html>
